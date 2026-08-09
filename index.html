@@ -89,72 +89,117 @@
       </header>
 
       <main>
-        <section class="hero">
-          <div class="hero__backdrop"></div>
-          <div class="container hero__layout">
-            <div class="hero__content" data-reveal>
-              <p class="eyebrow">L &amp; BE Painting Co.</p>
-              <h1>Reliable painting services for refined homes, commercial interiors, and specialty spaces.</h1>
-              <p class="hero__lead">
-                Based in Canton, Michigan, L &amp; BE Painting Co. delivers
-                clean preparation, dependable service, and polished finishes for
-                residential interiors, commercial spaces, and specialty
-                environments.
-              </p>
+        <section class="hero cinematic" data-cinematic aria-label="Featured painting project story">
+          <div class="cinematic__stage">
+            <div class="cinematic__grain" aria-hidden="true"></div>
 
-              <div class="hero__actions">
-                <a class="button button--solid" href="#projects">View Projects</a>
-                <a class="button button--ghost" href="#quote">Get an Estimate</a>
+            <article class="cinematic__slide is-active" data-cinematic-slide>
+              <img
+                src="assets/projects/residential/great-room-fireplace-01.jpg"
+                alt="Double-height residential great room with fresh white paint, fireplace, and tall windows"
+              />
+              <div class="cinematic__wash" aria-hidden="true"></div>
+              <div class="container cinematic__layout">
+                <div class="cinematic__copy">
+                  <p class="eyebrow eyebrow--soft">L &amp; BE Painting Co.</p>
+                  <h1>Painted spaces that feel finished from the first look.</h1>
+                  <p>
+                    Based in Canton, Michigan, L &amp; BE Painting Co. delivers
+                    clean preparation, dependable service, and polished finishes
+                    for residential interiors, commercial spaces, and specialty
+                    environments.
+                  </p>
+                  <div class="hero__actions">
+                    <a class="button button--solid" href="#projects">View Projects</a>
+                    <a class="button button--ghost" href="#quote">Get an Estimate</a>
+                  </div>
+                </div>
               </div>
+            </article>
 
-              <div class="hero__pills" id="hero-pills"></div>
-
-              <div class="hero__stats">
-                <article class="stat-card">
-                  <strong>44</strong>
-                  <span>project photos</span>
-                </article>
-                <article class="stat-card">
-                  <strong>5</strong>
-                  <span>project categories</span>
-                </article>
-                <article class="stat-card">
-                  <strong>3</strong>
-                  <span>contact options</span>
-                </article>
+            <article class="cinematic__slide cinematic__slide--compact" data-cinematic-slide>
+              <img
+                src="assets/projects/commercial/dining-room-02.jpg"
+                alt="Restaurant interior being repainted with tables and booths protected"
+              />
+              <div class="cinematic__wash" aria-hidden="true"></div>
+              <div class="container cinematic__layout">
+                <div class="cinematic__copy">
+                  <p class="eyebrow eyebrow--soft">Commercial &amp; Hospitality</p>
+                  <h2>Restaurants, apartments, and client-facing rooms handled with precision.</h2>
+                  <p>
+                    From active dining rooms to tenant-ready apartments, the
+                    work is staged around protection, clean edges, and a final
+                    presentation that looks ready for business.
+                  </p>
+                  <div class="hero__actions">
+                    <a class="button button--solid" href="#gallery">Explore Gallery</a>
+                    <a class="button button--ghost" data-phone-link href="#">Call Now</a>
+                  </div>
+                </div>
               </div>
+            </article>
+
+            <article class="cinematic__slide" data-cinematic-slide>
+              <img
+                src="assets/projects/institutional/sanctuary-wide-01.jpg"
+                alt="Sanctuary with seating fully protected for painting"
+              />
+              <div class="cinematic__wash" aria-hidden="true"></div>
+              <div class="container cinematic__layout">
+                <div class="cinematic__copy">
+                  <p class="eyebrow eyebrow--soft">Institutional &amp; Large Scale</p>
+                  <h2>Big rooms demand planning before the first coat goes on.</h2>
+                  <p>
+                    Sanctuaries, gathering spaces, industrial ceilings, and
+                    specialty facilities are approached with careful layout,
+                    surface protection, and consistent coverage.
+                  </p>
+                  <div class="hero__actions">
+                    <a class="button button--solid" href="#services">View Services</a>
+                    <a class="button button--ghost" href="#contact">Contact Us</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="cinematic__slide" data-cinematic-slide>
+              <img
+                src="assets/projects/industrial/facility-wide-01.jpg"
+                alt="Wide industrial facility with coated ceiling and walls"
+              />
+              <div class="cinematic__wash" aria-hidden="true"></div>
+              <div class="container cinematic__layout">
+                <div class="cinematic__copy">
+                  <p class="eyebrow eyebrow--soft">Ready For The Walkthrough</p>
+                  <h2>From prep to final touch-up, the details stay sharp.</h2>
+                  <p>
+                    Browse real project photos from homes, restaurants,
+                    apartments, sanctuaries, and industrial facilities, then
+                    send photos and project details for an estimate.
+                  </p>
+                  <div class="hero__actions">
+                    <a class="button button--solid" href="#quote">Request Estimate</a>
+                    <a class="button button--ghost" data-email-link href="#">Email Details</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="container cinematic__hud" aria-hidden="true">
+              <div class="cinematic__counter">
+                <span data-cinematic-current>01</span>
+                <small>/04</small>
+              </div>
+              <div class="cinematic__rail">
+                <span data-cinematic-progress></span>
+              </div>
+              <p data-cinematic-caption>Residential interiors</p>
             </div>
 
-            <div class="hero__media" data-reveal>
-              <figure class="hero-shot hero-shot--main">
-                <img
-                  src="assets/projects/residential/great-room-fireplace-01.jpg"
-                  alt="Double-height residential great room with fresh white paint, fireplace, and tall windows"
-                />
-              </figure>
-
-              <figure class="hero-shot hero-shot--secondary">
-                <img
-                  src="assets/projects/commercial/dining-room-02.jpg"
-                  alt="Restaurant dining room protected and prepared for painting"
-                />
-              </figure>
-
-              <figure class="hero-shot hero-shot--tertiary">
-                <img
-                  src="assets/projects/institutional/sanctuary-wide-01.jpg"
-                  alt="Sanctuary with seating protected and painting work underway"
-                />
-              </figure>
-
-              <div class="hero-note">
-                <span class="hero-note__label">Craftsmanship You Can See</span>
-                <strong>Residential, commercial, hospitality, institutional, and industrial painting.</strong>
-                <p>
-                  Explore completed work from homes, restaurants, apartment
-                  units, sanctuaries, and industrial facilities.
-                </p>
-              </div>
+            <div class="cinematic__scroll" aria-hidden="true">
+              <span>Scroll to reveal</span>
+              <i></i>
             </div>
           </div>
         </section>

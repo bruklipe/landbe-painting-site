@@ -537,10 +537,95 @@ function setupReveal() {
   }, 1400);
 }
 
+function setupCinematicScroll() {
+  const section = document.querySelector("[data-cinematic]");
+  if (!section) {
+    return;
+  }
+
+  const slides = queryAll("[data-cinematic-slide]", section);
+  if (!slides.length) {
+    return;
+  }
+
+  const current = section.querySelector("[data-cinematic-current]");
+  const progressBar = section.querySelector("[data-cinematic-progress]");
+  const caption = section.querySelector("[data-cinematic-caption]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const captions = slides.map((slide) => {
+    const label = slide.querySelector(".eyebrow");
+    return label?.textContent?.trim() || "Project work";
+  });
+
+  section.style.setProperty("--slide-count", slides.length);
+
+  if (reducedMotion.matches) {
+    slides.forEach((slide) => {
+      slide.style.opacity = "";
+      slide.style.transform = "";
+    });
+    return;
+  }
+
+  let rafId = 0;
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  const update = () => {
+    rafId = 0;
+
+    const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+    const rect = section.getBoundingClientRect();
+    const progress = clamp(-rect.top / scrollable, 0, 1);
+    const exactIndex = progress * (slides.length - 1);
+    const activeIndex = clamp(Math.round(exactIndex), 0, slides.length - 1);
+
+    slides.forEach((slide, index) => {
+      const distance = index - exactIndex;
+      const boundedDistance = clamp(distance, -1.15, 1.15);
+      const scale = 1.035 + Math.min(Math.abs(distance), 1) * 0.085;
+      const isActive = index === activeIndex;
+
+      slide.classList.toggle("is-active", isActive);
+      slide.style.opacity = isActive ? "1" : "0";
+      slide.style.setProperty("--slide-y", `${boundedDistance * 8}vh`);
+      slide.style.setProperty("--image-y", `${boundedDistance * -3.5}vh`);
+      slide.style.setProperty("--copy-y", `${boundedDistance * 4.5}vh`);
+      slide.style.setProperty("--copy-opacity", isActive ? "1" : "0");
+      slide.style.setProperty("--slide-scale", scale.toFixed(3));
+    });
+
+    if (current) {
+      current.textContent = String(activeIndex + 1).padStart(2, "0");
+    }
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (caption) {
+      caption.textContent = captions[activeIndex];
+    }
+  };
+
+  const requestUpdate = () => {
+    if (rafId) {
+      return;
+    }
+
+    rafId = window.requestAnimationFrame(update);
+  };
+
+  update();
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
+}
+
 setYear();
 setContactDetails();
 setActiveNav();
 setupHeader();
+setupCinematicScroll();
 renderHeroPills();
 renderFeatureList();
 renderCategories();
